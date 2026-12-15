@@ -1,16 +1,16 @@
 # Glyph and expression modelling
 
-The handwriting came as pen strokes. I turned them into images for the CNN, then worked with whole expressions using an RNN for infix notation and a transformer for postfix notation.
+I converted pen strokes into images so a CNN could recognise individual handwritten symbols. For whole expressions, I used an RNN to read infix notation such as `2 + 3` and a transformer to read postfix notation such as `2 3 +`.
 
 The [transformer notebook](notebooks/03_part3_transformer_postfix.ipynb) records a rise in validation Levenshtein accuracy from about 0.48 to 0.79 when the model used its own previous predictions. The RNN run stopped early, so its results still need checking.
 
 ## Notebook guide
 
-- [01_part1_cnn_glyph](notebooks/01_part1_cnn_glyph.ipynb)
-- [02_part2_rnn_infix copy](notebooks/02_part2_rnn_infix%20copy.ipynb)
-- [03_part3_transformer_postfix](notebooks/03_part3_transformer_postfix.ipynb)
-- [eval_part1](notebooks/eval_part1.ipynb)
-- [eval_part3](notebooks/eval_part3.ipynb)
+- [1. Recognising handwritten symbols with a CNN](notebooks/01_part1_cnn_glyph.ipynb)
+- [2. Reading infix expressions with an RNN](notebooks/02_part2_rnn_infix%20copy.ipynb)
+- [3. Reading postfix expressions with a transformer](notebooks/03_part3_transformer_postfix.ipynb)
+- [Evaluating individual symbols](notebooks/eval_part1.ipynb)
+- [Evaluating postfix expressions](notebooks/eval_part3.ipynb)
 
 ## Running the notebooks
 
