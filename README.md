@@ -13,3 +13,9 @@ Open these files in Jupyter. Saved cell outputs and execution metadata have been
 - [eval_part3](notebooks/eval_part3.ipynb)
 
 This source selection excludes the original data, credentials and model weights. Some experiments require additional local inputs.
+
+## Running the notebooks
+
+Match the glyph, infix and postfix tasks to `glyph_80k.h5`, `infix_88k.h5` and `postfix_208k.h5`. Each training notebook produces a separate checkpoint. The evaluation notebooks cover parts 1 and 3. Report glyph accuracy separately from complete expression accuracy. One incorrect symbol can invalidate an otherwise correct sequence.
+
+Use a separate environment for this project. Install the main packages with `python -m pip install jupyterlab -r requirements.txt`. Run `python check_example.py` to check `count_params` on small inputs without loading a model or reading the study data. Open the notebooks with `jupyter lab`. Check any installation cells against your hardware before running them.
