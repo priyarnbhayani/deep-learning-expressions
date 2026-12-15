@@ -1,10 +1,10 @@
 # Glyph and expression modelling
 
-Compare three learning tasks involving mathematical expressions. A CNN classifies glyphs, an RNN processes infix sequences and a transformer processes postfix sequences. The saved RNN run was interrupted and requires verification.
+The handwriting came as pen strokes. I turned them into images for the CNN, then worked with whole expressions using an RNN for infix notation and a transformer for postfix notation.
+
+The [transformer notebook](notebooks/03_part3_transformer_postfix.ipynb) records a rise in validation Levenshtein accuracy from about 0.48 to 0.79 when the model used its own previous predictions. The RNN run stopped early, so its results still need checking.
 
 ## Notebook guide
-
-Open these files in Jupyter. Saved cell outputs and execution metadata have been cleared. Review data paths, model downloads and API calls before running.
 
 - [01_part1_cnn_glyph](notebooks/01_part1_cnn_glyph.ipynb)
 - [02_part2_rnn_infix copy](notebooks/02_part2_rnn_infix%20copy.ipynb)
@@ -12,10 +12,17 @@ Open these files in Jupyter. Saved cell outputs and execution metadata have been
 - [eval_part1](notebooks/eval_part1.ipynb)
 - [eval_part3](notebooks/eval_part3.ipynb)
 
-This source selection excludes the original data, credentials and model weights. Some experiments require additional local inputs.
-
 ## Running the notebooks
 
 Match the glyph, infix and postfix tasks to `glyph_80k.h5`, `infix_88k.h5` and `postfix_208k.h5`. Each training notebook produces a separate checkpoint. The evaluation notebooks cover parts 1 and 3. Report glyph accuracy separately from complete expression accuracy. One incorrect symbol can invalidate an otherwise correct sequence.
 
-Use a separate environment for this project. Install the main packages with `python -m pip install jupyterlab -r requirements.txt`. Run `python check_example.py` to check `count_params` on small inputs without loading a model or reading the study data. Open the notebooks with `jupyter lab`. Check any installation cells against your hardware before running them.
+The example checks `count_params` without loading any handwriting samples. Set the HDF5 paths before training.
+
+```sh
+# In a separate Python environment
+python -m pip install jupyterlab -r requirements.txt
+python check_example.py
+jupyter lab
+```
+
+The training notes remain in the notebooks. Saved outputs and execution counts have been cleared. Check the installation cells against your hardware.
